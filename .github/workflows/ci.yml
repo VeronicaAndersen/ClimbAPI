@@ -101,3 +101,9 @@ jobs:
         env:
           TEST_POSTGRES_URL: postgresql+asyncpg://postgres:postgres@localhost:5432/climbapi_ci
         run: python -m pytest -q
+
+  # ClimbApp's browser journeys against this commit of the API and ClimbApp's
+  # Dev. The workflow lives in ClimbApp so both repos run the same thing.
+  e2e:
+    needs: test
+    uses: VeronicaAndersen/ClimbApp/.github/workflows/e2e.yml@Dev
